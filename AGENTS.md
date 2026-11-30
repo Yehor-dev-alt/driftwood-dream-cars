@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Game architecture
+- Keep vehicle simulation, input mapping and scoring in pure TypeScript under src/game/sim; this makes handling testable without a renderer.
+- Render the game on the client-only index route with one persistent R3F Canvas and one simulation stepper; this avoids SSR and per-frame React updates.
+- Use +Z at yaw zero; throttle moves along the car heading and positive steering turns left from the chase camera.
+- Store the track dimensions in the simulation and share them with scene geometry so the visible surface and scoring agree.
+- Resolve scene colors from CSS semantic tokens using the palette helper; source models are CC0 assets loaded via asset pointers.
+- The scene wrapper sets data-scene-ready after the car is loaded and rendered; use the bundled 3d-game verification harness to inspect desktop and mobile.
